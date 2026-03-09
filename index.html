@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couple Trip Proposal</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffb6c1,#ffd6e0,#ffe8ef);
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:520px;
+background:rgba(255,255,255,0.35);
+border-radius:25px;
+padding:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.emoji{
+font-size:70px;
+margin-bottom:10px;
+}
+
+h1{
+margin:10px 0;
+font-size:28px;
+color:#222;
+}
+
+.quote{
+font-style:italic;
+color:#444;
+margin-bottom:15px;
+line-height:1.6;
+}
+
+.note-box{
+background:white;
+border-radius:15px;
+padding:15px;
+font-size:15px;
+color:#333;
+margin-bottom:10px;
+}
+
+.buttons-area{
+position:relative;
+height:180px;
+margin-top:20px;
+}
+
+button{
+position:absolute;
+border:none;
+padding:14px 26px;
+font-size:18px;
+border-radius:40px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+#yesBtn{
+left:25%;
+top:90px;
+background:white;
+color:#e91e63;
+}
+
+#noBtn{
+left:60%;
+top:90px;
+background:white;
+}
+
+.final{
+display:none;
+margin-top:20px;
+}
+
+.final h2{
+color:#e91e63;
+}
+
+.hearts{
+font-size:24px;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="emoji">✈️💕</div>
+
+<h1 id="mainTitle">Will you go on a cute couple trip with me? 🥺</h1>
+
+<div class="quote" id="quote">
+“I don't just want to travel the world…  
+I want to explore it with someone special.  
+And honestly, I was hoping that someone could be you.” ✈️💖
+</div>
+
+<div class="note-box" id="noteBox">
+I know this sounds a little cheesy…  
+but I really enjoy being around you.  
+
+So I was thinking —  
+what if we went on a small couple trip together?  
+
+Cute places, long talks, laughter,  
+and maybe the start of some beautiful memories. 🌸✈️
+</div>
+
+<div class="buttons-area" id="buttonsArea">
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 😶</button>
+
+</div>
+
+<div class="final" id="finalScreen">
+
+<div style="font-size:70px">🥰✈️</div>
+
+<h2>Yay! Couple Trip Confirmed ❤️</h2>
+
+<p>
+Now get ready for cute photos, sunset views,
+long talks, good food and unforgettable memories.
+</p>
+
+<p>
+I promise this trip will be special,
+because you will be there with me. 💕
+</p>
+
+<div class="hearts">💖 ✨ 🌸 ✈️</div>
+
+</div>
+
+</div>
+
+<script>
+
+const yesBtn=document.getElementById("yesBtn")
+const noBtn=document.getElementById("noBtn")
+const buttonsArea=document.getElementById("buttonsArea")
+const noteBox=document.getElementById("noteBox")
+const finalScreen=document.getElementById("finalScreen")
+const mainTitle=document.getElementById("mainTitle")
+
+let moveCount=0
+
+const notes=[
+
+"Arey soch lo... hum dono ek beautiful place pe, aur phone gallery full of cute photos 📸",
+
+"Coffee with a mountain view or beach sunset together ☕🌄",
+
+"I promise I will make this trip fun, not awkward 😄",
+
+"Good food, music, long walks and lots of laughter 🎶",
+
+"A trip with you would honestly make me really happy 🌸",
+
+"Memories are always better when shared with someone special 💕",
+
+"Come on... it will be our little adventure ✈️",
+
+"Okay but imagine this — sunset, music and us talking for hours 🌅",
+
+"Still thinking? I promise I will plan everything 😌",
+
+"This could become our favorite memory one day 💖"
+
+]
+
+function moveNoButton(){
+
+const maxX=buttonsArea.clientWidth-noBtn.offsetWidth
+const maxY=buttonsArea.clientHeight-noBtn.offsetHeight
+
+const randomX=Math.random()*maxX
+const randomY=Math.random()*maxY
+
+noBtn.style.left=randomX+"px"
+noBtn.style.top=randomY+"px"
+
+}
+
+function growYes(){
+
+const scale=1+moveCount*0.08
+yesBtn.style.transform=`scale(${scale})`
+
+}
+
+function tease(){
+
+moveCount++
+
+noteBox.innerHTML=notes[moveCount%notes.length]
+
+moveNoButton()
+
+growYes()
+
+if(moveCount>25){
+
+noBtn.innerHTML="Fine... Yes 💖"
+
+}
+
+}
+
+noBtn.addEventListener("mouseover",()=>{
+
+if(moveCount<30){
+tease()
+}else{
+showFinal()
+}
+
+})
+
+noBtn.addEventListener("click",()=>{
+
+if(moveCount<30){
+tease()
+}else{
+showFinal()
+}
+
+})
+
+yesBtn.addEventListener("click",showFinal)
+
+function showFinal(){
+
+buttonsArea.style.display="none"
+
+mainTitle.innerHTML="Aww you said YES 🥹❤️"
+
+noteBox.innerHTML="Now this won't be just a trip… it will be the beginning of many beautiful memories together."
+
+finalScreen.style.display="block"
+
+}
+
+</script>
+
+</body>
+</html>
